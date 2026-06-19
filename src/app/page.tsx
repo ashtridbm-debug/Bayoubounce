@@ -1,65 +1,315 @@
 import Image from "next/image";
+import Link from "next/link";
+import { DottedSurface } from "@/components/DottedSurface";
+import { Footer } from "@/components/Footer";
+import { ServicesMarquee } from "@/components/ServicesMarquee";
+
+const featuredBounce = [
+  "IMG_8069-434068603-e1728922578484.webp",
+  "IMG_8070-2031670686-e1728922556514.webp",
+  "IMG_8071-236971272-e1728922662825.webp",
+  "IMG_8073-3759244324-e1728922526601.jpg",
+];
+
+const services = [
+  {
+    title: "Bounce Houses",
+    description: "Classic inflatables built for endless jumping fun.",
+    emoji: "🏰",
+  },
+  {
+    title: "Wet/Dry Slides",
+    description: "Tall slides that work rain or shine, water or no water.",
+    emoji: "🌊",
+  },
+  {
+    title: "Combos",
+    description: "Bounce, slide, and climb — all in one unit.",
+    emoji: "🎉",
+  },
+  {
+    title: "Obstacle Course",
+    description: "Race your friends through tunnels, walls, and slides.",
+    emoji: "🏁",
+  },
+  {
+    title: "Interactive Games",
+    description: "Sports, joust, and party games for every age.",
+    emoji: "🎯",
+  },
+];
+
+const trustPoints = [
+  {
+    title: "Plug-and-bounce setup",
+    body: "Every unit runs on a standard 110V outlet at 14 amps. We bring 50 feet of extension cord with each rental.",
+    icon: "⚡",
+  },
+  {
+    title: "Rain or shine",
+    body: "Bounce houses and water slides work fine in light rain. Pause only for thunder and lightning.",
+    icon: "☔",
+  },
+  {
+    title: "Adults welcome",
+    body: "Our bounce houses and water slides aren't just for kids. Adults can play too — within unit capacity.",
+    icon: "🎉",
+  },
+  {
+    title: "Generators on request",
+    body: "Hosting somewhere without an outlet? Generators are available for rent — perfect for parks and remote venues.",
+    icon: "🔌",
+  },
+  {
+    title: "Water hose included",
+    body: "We drop a hose right at the side of your slide. You just need a faucet within reach.",
+    icon: "💧",
+  },
+  {
+    title: "Brand-new and clean",
+    body: "Every unit is brand-new, sanitized weekly, and stored in a climate-controlled facility between rentals.",
+    icon: "✨",
+  },
+];
+
+const sectionWrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
+
+const eyebrow =
+  "text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue";
+
+const btnPrimary =
+  "inline-flex items-center justify-center gap-2 rounded-full bg-brand-red hover:bg-brand-red-dark px-6 py-3 text-base font-semibold text-white transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-red";
+
+const btnSecondary =
+  "inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-blue text-brand-blue hover:bg-brand-blue/5 px-6 py-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-center">
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-gradient-to-br from-brand-surface via-brand-surface to-brand-blue-soft"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <DottedSurface />
+        <div className={`relative ${sectionWrap} py-12 md:py-16 w-full`}>
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div>
+              <p className={eyebrow}>Serving Acadiana since 1997</p>
+              <h1 className="mt-4 text-[clamp(2.75rem,7.5vw,5rem)] font-bold text-brand-ink leading-[1.02] tracking-tight">
+                Bigger smiles.
+                <br />
+                <span className="text-brand-blue">Bigger bounces.</span>
+              </h1>
+              <p className="mt-6 text-base sm:text-lg text-brand-muted max-w-xl leading-relaxed">
+                St. Martinville&apos;s family-owned party rental company.
+                Brand-new bounce houses, water slides, and combos delivered
+                clean, on time, and ready to make memories.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/contact" className={btnPrimary}>
+                  Book Your Event
+                </Link>
+                <Link href="/services" className={btnSecondary}>
+                  Browse Rentals
+                </Link>
+              </div>
+              <a
+                href="tel:3373945613"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink hover:text-brand-blue transition-colors"
+                aria-label="Call Bayou Bounce at 337-394-5613"
+              >
+                <span aria-hidden>📞</span>
+                Call us: 337-394-5613
+              </a>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+              <Image
+                src="/hero2.png"
+                alt="Bayou Bounce party rental"
+                width={900}
+                height={700}
+                priority
+                className="w-full h-auto"
+              />
+              <div className="absolute top-1/3 -translate-y-1/2 right-3 sm:-right-4 lg:-right-8 left-3 sm:left-auto bg-white rounded-xl shadow-lg ring-1 ring-slate-200 px-5 py-4 sm:max-w-[240px]">
+                <div className="flex items-center gap-1 text-brand-red text-sm" aria-label="5 out of 5 stars">
+                  <span aria-hidden>★★★★★</span>
+                </div>
+                <p className="text-xs text-brand-muted mt-1 leading-snug">
+                  Trusted by Acadiana families for 25+ years
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Auto-scrolling photo marquee */}
+      <ServicesMarquee />
+
+      {/* Services preview */}
+      <section className="bg-brand-blue min-h-[calc(100vh-4rem)] flex items-center py-12 md:py-16">
+        <div className={`${sectionWrap} w-full`}>
+          <div className="text-center max-w-2xl mx-auto">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+              What we rent
+            </p>
+            <h2 className="mt-3 text-[clamp(1.75rem,4.5vw,3rem)] font-bold text-white tracking-tight">
+              Inflatables for every party
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-white/85">
+              From birthdays to block parties, we&apos;ve got the unit that
+              turns up the fun. Tap any card to see options.
+            </p>
+          </div>
+
+          <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-6">
+            {services.map((service) => (
+              <Link
+                key={service.title}
+                href="/services"
+                className="group relative rounded-3xl bg-white p-7 lg:p-8 shadow-md hover:shadow-[0_30px_70px_-5px_rgba(255,72,72,0.8)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300 flex flex-col"
+              >
+                <div
+                  className="h-16 w-16 lg:h-20 lg:w-20 rounded-2xl bg-brand-blue-soft text-4xl lg:text-5xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300"
+                  aria-hidden
+                >
+                  {service.emoji}
+                </div>
+                <h3 className="text-xl lg:text-2xl font-bold text-brand-ink group-hover:text-brand-blue transition-colors leading-tight">
+                  {service.title}
+                </h3>
+                <p className="mt-3 text-sm lg:text-base text-brand-muted leading-relaxed flex-1">
+                  {service.description}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-2 text-sm lg:text-base font-bold text-brand-blue group-hover:gap-3 transition-all">
+                  See options
+                  <span aria-hidden>→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Why us */}
+      <section className="bg-brand-surface min-h-[calc(100vh-4rem)] flex items-center py-8 md:py-10">
+        <div className={`${sectionWrap} w-full`}>
+          <div className="text-center max-w-2xl mx-auto">
+            <p className={eyebrow}>Why Bayou Bounce</p>
+            <h2 className="mt-2 text-[clamp(1.5rem,3.5vw,2.5rem)] font-bold text-brand-ink tracking-tight">
+              Easy to book. Easier to host.
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-brand-muted">
+              The most-asked questions, answered before you ask. See our{" "}
+              <a href="/faq" className="underline hover:text-brand-blue">
+                full FAQ
+              </a>{" "}
+              for more.
+            </p>
+          </div>
+
+          <div className="mt-6 lg:mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {trustPoints.map((p) => (
+              <div
+                key={p.title}
+                className="rounded-2xl bg-white p-4 lg:p-5 ring-1 ring-slate-200 shadow-sm hover:shadow-md transition-shadow"
+              >
+                <div
+                  className="h-9 w-9 rounded-lg bg-brand-blue-soft text-brand-blue flex items-center justify-center text-lg"
+                  aria-hidden
+                >
+                  {p.icon}
+                </div>
+                <h3 className="mt-3 text-base lg:text-lg font-bold text-brand-ink leading-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-1.5 text-xs lg:text-sm text-brand-muted leading-snug">
+                  {p.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Bounce */}
+      <section className="py-16 md:py-24 bg-brand-blue">
+        <div className={sectionWrap}>
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div className="max-w-xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+                Featured
+              </p>
+              <h2 className="mt-3 text-[clamp(1.75rem,4.5vw,3rem)] font-bold text-white tracking-tight">
+                Featured Bounce
+              </h2>
+              <p className="mt-3 text-base sm:text-lg text-white/85">
+                A few of our most-requested units across Acadiana.
+              </p>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-1 text-white font-semibold hover:text-white/80 transition-colors"
+            >
+              See all rentals
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
+            {featuredBounce.map((file, i) => (
+              <Link
+                key={file}
+                href="/services"
+                className="group relative aspect-square overflow-hidden rounded-2xl bg-brand-blue-dark shadow-lg hover:shadow-2xl hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300"
+              >
+                <Image
+                  src={`/Featured bounce/${file}`}
+                  alt={`Featured Bayou Bounce rental ${i + 1}`}
+                  fill
+                  sizes="(min-width: 768px) 25vw, 50vw"
+                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-3xl bg-brand-ink text-white p-8 sm:p-12 md:p-14 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+              Book your date
+            </p>
+            <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.5rem)] font-bold tracking-tight">
+              Ready to book the bounce?
+            </h2>
+            <p className="mt-3 text-white/80 max-w-xl mx-auto leading-relaxed">
+              Tell us your date and we&apos;ll lock in your rental. Most
+              weekends fill up fast — earlier is better.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link href="/contact" className={btnPrimary}>
+                Request a Quote
+              </Link>
+              <a
+                href="tel:3373945613"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white/10 hover:bg-white/20 px-6 py-3 text-base font-semibold text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Call 337-394-5613
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </>
   );
 }
