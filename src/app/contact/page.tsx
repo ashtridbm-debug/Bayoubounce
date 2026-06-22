@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Contact — Bayou Bounce",
+  title: "Contact — Book Your Rental",
   description:
-    "Call, text, or email Bayou Bounce to book your bounce house, water slide, combo, obstacle course, or interactive game rental in the Acadiana region.",
+    "Call 337-394-5613 or email rentals@bayoubounce.com to book a bounce house, water slide, or party rental in St. Martinville and Acadiana.",
+  alternates: { canonical: "/contact" },
 };
 
 type ContactMethod = {

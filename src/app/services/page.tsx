@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import {
+  CameraIcon,
+  FlagIcon,
+  SparklesIcon,
+  TargetIcon,
+  WavesIcon,
+} from "@/components/Icons";
+import type { ComponentType } from "react";
 
 export const metadata: Metadata = {
-  title: "Services — Bayou Bounce",
+  title: "Rentals — Wet/Dry Slides, Combos, Obstacle Course",
   description:
-    "Browse our full lineup of party rentals: wet/dry slides, bounce house combos, obstacle courses, and interactive games. Serving St. Martinville and the Acadiana region.",
+    "Browse Bayou Bounce rentals: wet/dry slides, bounce house combos, obstacle courses, and interactive games. Serving St. Martinville, LA and Acadiana.",
+  alternates: { canonical: "/services" },
 };
 
 type WetDrySlide = {
@@ -162,13 +171,21 @@ const wetDrySlides: WetDrySlide[] = [
   },
 ];
 
-const categories = [
+type Category = {
+  id: string;
+  title: string;
+  description: string;
+  Icon: ComponentType<{ className?: string }>;
+  count: number;
+};
+
+const categories: Category[] = [
   {
     id: "wet-dry-slides",
     title: "Wet/Dry Slides",
     description:
       "Tall slides that work rain or shine. Run them wet with a hose for hot days, or dry for cooler weather.",
-    emoji: "🌊",
+    Icon: WavesIcon,
     count: wetDrySlides.length,
   },
   {
@@ -176,7 +193,7 @@ const categories = [
     title: "Combos",
     description:
       "Bounce, slide, and climb — all in one unit. The most fun per square foot.",
-    emoji: "🎉",
+    Icon: SparklesIcon,
     count: combos.length,
   },
   {
@@ -184,7 +201,7 @@ const categories = [
     title: "Obstacle Course",
     description:
       "Race your friends through tunnels, walls, and slides.",
-    emoji: "🏁",
+    Icon: FlagIcon,
     count: obstacles.length,
   },
   {
@@ -192,7 +209,7 @@ const categories = [
     title: "Interactive Games",
     description:
       "Sports, joust, and party games for every age.",
-    emoji: "🎯",
+    Icon: TargetIcon,
     count: interactiveGames.length,
   },
 ];
@@ -200,8 +217,8 @@ const categories = [
 function ComingSoon({ title }: { title: string }) {
   return (
     <div className="rounded-2xl bg-white ring-1 ring-slate-200 p-10 text-center">
-      <div className="mx-auto h-12 w-12 rounded-xl bg-brand-blue-soft text-brand-blue flex items-center justify-center text-2xl mb-3">
-        📸
+      <div className="mx-auto h-12 w-12 rounded-xl bg-brand-blue-soft text-brand-blue flex items-center justify-center p-3 mb-3">
+        <CameraIcon />
       </div>
       <p className="text-base font-semibold text-brand-ink">
         {title} photos coming soon
@@ -247,7 +264,10 @@ function CategoryHeader({
       </div>
       {count > 0 && (
         <span className="inline-flex items-center gap-1.5 self-start sm:self-end rounded-full bg-brand-blue-soft text-brand-blue px-3 py-1 text-sm font-semibold">
-          <span aria-hidden>📷</span> {count} options
+          <span aria-hidden className="h-4 w-4 inline-flex">
+            <CameraIcon />
+          </span>
+          {count} options
         </span>
       )}
     </header>
@@ -273,16 +293,21 @@ export default function ServicesPage() {
 
           {/* Category nav */}
           <nav className="mt-7 flex flex-wrap gap-2">
-            {categories.map((cat) => (
+            {categories.map((cat) => {
+              const Icon = cat.Icon;
+              return (
               <a
                 key={cat.id}
                 href={`#${cat.id}`}
                 className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-white/20 text-white px-4 py-2 text-sm font-semibold transition-colors"
               >
-                <span aria-hidden>{cat.emoji}</span>
+                <span aria-hidden className="h-4 w-4 inline-flex">
+                  <Icon />
+                </span>
                 {cat.title}
               </a>
-            ))}
+              );
+            })}
           </nav>
         </div>
       </section>

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import FaqClient from "./FaqClient";
 
 export const metadata: Metadata = {
-  title: "FAQ — Bayou Bounce",
+  title: "FAQ — Bounce House & Water Slide Questions",
   description:
-    "Answers to the most-asked questions about Bayou Bounce rentals — bounce houses, water slides, power requirements, weather policy, and more.",
+    "Answers to common questions about Bayou Bounce rentals — power, weather policy, hose setup, generator use, adult use, and more.",
+  alternates: { canonical: "/faq" },
 };
 
 const bounceHouseFaqs = [

@@ -1,0 +1,40 @@
+# Bayou Bounce
+
+> Family-owned bounce house, water slide, combo, obstacle course, and interactive game rental company based in St. Martinville, Louisiana, serving the entire Acadiana region for over 25 years.
+
+## About
+
+Bayou Bounce rents brand-new inflatables for birthdays, family reunions, church festivals, school events, and corporate picnics across St. Martin Parish and Acadiana. Every unit is sanitized weekly and stored in a climate-controlled facility.
+
+## Contact
+
+- Phone: 337-394-5613
+- Cell: 337-277-1012
+- Email: rentals@bayoubounce.com
+- Facebook: https://www.facebook.com/inflatablerentalcompanysince1997StMartinvilleLA
+
+## Pages
+
+- [Home](https://bayou-bounce.vercel.app/): Overview, service categories, and trust details
+- [Services](https://bayou-bounce.vercel.app/services): Full catalog of rentals with pricing
+- [FAQ](https://bayou-bounce.vercel.app/faq): Power, weather, hose, generator, and adult-use answers
+- [Contact](https://bayou-bounce.vercel.app/contact): Booking phone, email, and Facebook
+
+## Rental categories
+
+- Wet/Dry Slides (11 units, $300–$410/day)
+- Bounce House Combos (4 units, $275–$285/day)
+- Obstacle Course (1 unit, $525/day)
+- Interactive Games (variety pack, call for pricing)
+
+## Key facts
+
+- Years in business: 25+
+- Location: St. Martinville, LA
+- Service area: St. Martin Parish and the Acadiana region
+- Power requirement: standard 110V outlet at 14 amps
+- Extension cord: 50 feet provided per unit
+- Generators: available for rent
+- Weather policy: usable in light rain; do not operate during lightning or thunder
+- Equipment status: brand-new, sanitized weekly, climate-controlled storage
+- Adults allowed: yes, within unit capacity

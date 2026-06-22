@@ -1,7 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
-import { DottedSurface } from "@/components/DottedSurface";
+import DottedSurface from "@/components/DottedSurfaceClient";
 import { Footer } from "@/components/Footer";
+import {
+  CloudRainIcon,
+  DropletsIcon,
+  FlagIcon,
+  HouseIcon,
+  PhoneIcon,
+  PlugIcon,
+  SparklesIcon,
+  StarIcon,
+  TargetIcon,
+  UsersIcon,
+  WavesIcon,
+  ZapIcon,
+} from "@/components/Icons";
 import { ServicesMarquee } from "@/components/ServicesMarquee";
 
 const featuredBounce = [
@@ -15,27 +29,27 @@ const services = [
   {
     title: "Bounce Houses",
     description: "Classic inflatables built for endless jumping fun.",
-    emoji: "🏰",
+    Icon: HouseIcon,
   },
   {
     title: "Wet/Dry Slides",
     description: "Tall slides that work rain or shine, water or no water.",
-    emoji: "🌊",
+    Icon: WavesIcon,
   },
   {
     title: "Combos",
     description: "Bounce, slide, and climb — all in one unit.",
-    emoji: "🎉",
+    Icon: SparklesIcon,
   },
   {
     title: "Obstacle Course",
     description: "Race your friends through tunnels, walls, and slides.",
-    emoji: "🏁",
+    Icon: FlagIcon,
   },
   {
     title: "Interactive Games",
     description: "Sports, joust, and party games for every age.",
-    emoji: "🎯",
+    Icon: TargetIcon,
   },
 ];
 
@@ -43,32 +57,32 @@ const trustPoints = [
   {
     title: "Plug-and-bounce setup",
     body: "Every unit runs on a standard 110V outlet at 14 amps. We bring 50 feet of extension cord with each rental.",
-    icon: "⚡",
+    Icon: ZapIcon,
   },
   {
     title: "Rain or shine",
     body: "Bounce houses and water slides work fine in light rain. Pause only for thunder and lightning.",
-    icon: "☔",
+    Icon: CloudRainIcon,
   },
   {
     title: "Adults welcome",
     body: "Our bounce houses and water slides aren't just for kids. Adults can play too — within unit capacity.",
-    icon: "🎉",
+    Icon: UsersIcon,
   },
   {
     title: "Generators on request",
     body: "Hosting somewhere without an outlet? Generators are available for rent — perfect for parks and remote venues.",
-    icon: "🔌",
+    Icon: PlugIcon,
   },
   {
     title: "Water hose included",
     body: "We drop a hose right at the side of your slide. You just need a faucet within reach.",
-    icon: "💧",
+    Icon: DropletsIcon,
   },
   {
     title: "Brand-new and clean",
     body: "Every unit is brand-new, sanitized weekly, and stored in a climate-controlled facility between rentals.",
-    icon: "✨",
+    Icon: SparklesIcon,
   },
 ];
 
@@ -98,14 +112,19 @@ export default function Home() {
             <div>
               <p className={eyebrow}>Serving Acadiana since 1997</p>
               <h1 className="mt-4 text-[clamp(2.75rem,7.5vw,5rem)] font-bold text-brand-ink leading-[1.02] tracking-tight">
-                Bigger smiles.
-                <br />
-                <span className="text-brand-blue">Bigger bounces.</span>
+                Bounce House &amp; Water Slide Rentals in{" "}
+                <span className="text-brand-blue">St. Martinville, LA</span>
               </h1>
-              <p className="mt-6 text-base sm:text-lg text-brand-muted max-w-xl leading-relaxed">
-                St. Martinville&apos;s family-owned party rental company.
-                Brand-new bounce houses, water slides, and combos delivered
-                clean, on time, and ready to make memories.
+              <p className="mt-6 text-xl sm:text-2xl font-semibold text-brand-ink">
+                Bigger smiles. Bigger bounces.
+              </p>
+              <p className="mt-4 text-base sm:text-lg text-brand-muted max-w-xl leading-relaxed">
+                Bayou Bounce is a family-owned party rental company based in
+                St. Martinville, Louisiana, serving the entire Acadiana
+                region. We rent brand-new bounce houses, wet/dry slides,
+                combos, obstacle courses, and interactive games — all
+                sanitized weekly and delivered on time for your next
+                birthday, school event, church gathering, or block party.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/contact" className={btnPrimary}>
@@ -120,7 +139,9 @@ export default function Home() {
                 className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink hover:text-brand-blue transition-colors"
                 aria-label="Call Bayou Bounce at 337-394-5613"
               >
-                <span aria-hidden>📞</span>
+                <span aria-hidden className="h-4 w-4 inline-flex">
+                  <PhoneIcon />
+                </span>
                 Call us: 337-394-5613
               </a>
             </div>
@@ -135,8 +156,12 @@ export default function Home() {
                 className="w-full h-auto"
               />
               <div className="absolute top-1/3 -translate-y-1/2 right-3 sm:-right-4 lg:-right-8 left-3 sm:left-auto bg-white rounded-xl shadow-lg ring-1 ring-slate-200 px-5 py-4 sm:max-w-[240px]">
-                <div className="flex items-center gap-1 text-brand-red text-sm" aria-label="5 out of 5 stars">
-                  <span aria-hidden>★★★★★</span>
+                <div className="flex items-center gap-0.5 text-brand-red" aria-label="5 out of 5 stars">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <span key={i} aria-hidden className="h-4 w-4 inline-flex">
+                      <StarIcon />
+                    </span>
+                  ))}
                 </div>
                 <p className="text-xs text-brand-muted mt-1 leading-snug">
                   Trusted by Acadiana families for 25+ years
@@ -167,17 +192,18 @@ export default function Home() {
           </div>
 
           <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-6">
-            {services.map((service) => (
+            {services.map((service) => {
+              const Icon = service.Icon;
+              return (
               <Link
                 key={service.title}
                 href="/services"
                 className="group relative rounded-3xl bg-white p-7 lg:p-8 shadow-md hover:shadow-[0_30px_70px_-5px_rgba(255,72,72,0.8)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300 flex flex-col"
               >
                 <div
-                  className="h-16 w-16 lg:h-20 lg:w-20 rounded-2xl bg-brand-blue-soft text-4xl lg:text-5xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300"
-                  aria-hidden
+                  className="h-16 w-16 lg:h-20 lg:w-20 rounded-2xl bg-brand-blue-soft text-brand-blue flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 p-4"
                 >
-                  {service.emoji}
+                  <Icon />
                 </div>
                 <h3 className="text-xl lg:text-2xl font-bold text-brand-ink group-hover:text-brand-blue transition-colors leading-tight">
                   {service.title}
@@ -190,7 +216,8 @@ export default function Home() {
                   <span aria-hidden>→</span>
                 </span>
               </Link>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -213,16 +240,15 @@ export default function Home() {
           </div>
 
           <div className="mt-6 lg:mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {trustPoints.map((p) => (
+            {trustPoints.map((p) => {
+              const Icon = p.Icon;
+              return (
               <div
                 key={p.title}
                 className="rounded-2xl bg-white p-4 lg:p-5 ring-1 ring-slate-200 shadow-sm hover:shadow-md transition-shadow"
               >
-                <div
-                  className="h-9 w-9 rounded-lg bg-brand-blue-soft text-brand-blue flex items-center justify-center text-lg"
-                  aria-hidden
-                >
-                  {p.icon}
+                <div className="h-9 w-9 rounded-lg bg-brand-blue-soft text-brand-blue flex items-center justify-center p-2">
+                  <Icon />
                 </div>
                 <h3 className="mt-3 text-base lg:text-lg font-bold text-brand-ink leading-tight">
                   {p.title}
@@ -231,7 +257,85 @@ export default function Home() {
                   {p.body}
                 </p>
               </div>
-            ))}
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Service area & how it works (SEO content) */}
+      <section className="bg-white py-16 md:py-24">
+        <div className={sectionWrap}>
+          <div className="max-w-3xl mx-auto text-center">
+            <p className={eyebrow}>Service area</p>
+            <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-bold text-brand-ink tracking-tight">
+              Serving St. Martinville and the Acadiana region
+            </h2>
+            <p className="mt-5 text-base sm:text-lg text-brand-muted leading-relaxed">
+              Based in St. Martinville, Louisiana, Bayou Bounce has been
+              delivering bounce houses, water slides, and party rentals
+              throughout St. Martin Parish and the surrounding Acadiana area
+              for over 25 years. Whether you&apos;re planning a birthday
+              party, family reunion, church festival, school event, or
+              corporate picnic, we have the inflatable to make it
+              unforgettable.
+            </p>
+          </div>
+
+          <div className="mt-14 grid lg:grid-cols-3 gap-8">
+            <article>
+              <h3 className="text-xl font-bold text-brand-ink">
+                How booking works
+              </h3>
+              <p className="mt-3 text-brand-muted leading-relaxed">
+                Call or email us with your event date, location, and the
+                rental you&apos;re interested in. We&apos;ll confirm
+                availability, lock in pricing, and schedule delivery. Most
+                weekends fill quickly, so the earlier you book the better.
+                We accept calls at{" "}
+                <a
+                  href="tel:3373945613"
+                  className="text-brand-blue font-semibold hover:underline"
+                >
+                  337-394-5613
+                </a>{" "}
+                and emails at{" "}
+                <a
+                  href="mailto:rentals@bayoubounce.com"
+                  className="text-brand-blue font-semibold hover:underline"
+                >
+                  rentals@bayoubounce.com
+                </a>
+                .
+              </p>
+            </article>
+
+            <article>
+              <h3 className="text-xl font-bold text-brand-ink">
+                Delivery and setup
+              </h3>
+              <p className="mt-3 text-brand-muted leading-relaxed">
+                We bring the unit to your location, set it up, and pick it
+                up after your event. Every rental comes with 50 feet of
+                extension cord per unit and a hose drop for water slides.
+                We need access to a standard 110-volt outlet at 14 amps, or
+                you can rent one of our generators if your venue is
+                off-grid.
+              </p>
+            </article>
+
+            <article>
+              <h3 className="text-xl font-bold text-brand-ink">
+                Power and weather
+              </h3>
+              <p className="mt-3 text-brand-muted leading-relaxed">
+                Our inflatables run on standard household power. Light rain
+                is fine — pause only for thunder and lightning. Every unit
+                is brand-new and sanitized weekly, then stored in our
+                climate-controlled facility between rentals, so you always
+                receive clean equipment in great condition.
+              </p>
+            </article>
           </div>
         </div>
       </section>
