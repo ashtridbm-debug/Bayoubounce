@@ -35,13 +35,13 @@ function NavbarInner() {
             className="flex items-center gap-2 font-display font-bold text-xl text-white"
             onClick={() => setOpen(false)}
           >
-            <span className="inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1">
+            <span className="inline-flex h-12 shrink-0 items-center justify-center">
               <Image
-                src="/logonew.jpeg"
+                src="/nobglog.png"
                 alt="Bayou Bounce logo"
                 width={300}
                 height={195}
-                className="h-full w-auto object-contain"
+                className="h-full w-auto object-contain [filter:brightness(0)_invert(1)]"
                 priority
               />
             </span>

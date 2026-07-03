@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ObfuscatedEmail } from "./ObfuscatedEmail";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -29,13 +30,13 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 font-display font-bold text-xl text-white"
             >
-              <span className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-white px-1.5 py-1">
+              <span className="inline-flex h-10 shrink-0 items-center justify-center">
                 <Image
-                  src="/logonew.jpeg"
+                  src="/nobglog.png"
                   alt="Bayou Bounce logo"
                   width={300}
                   height={195}
-                  className="h-full w-auto object-contain"
+                  className="h-full w-auto object-contain [filter:brightness(0)_invert(1)]"
                 />
               </span>
               <span>Bayou Bounce</span>
@@ -132,12 +133,7 @@ export function Footer() {
                 <p className="text-xs uppercase tracking-wider text-white/60">
                   Email
                 </p>
-                <a
-                  href="mailto:rentals@bayoubounce.com"
-                  className="font-semibold text-white visited:text-white hover:text-white/80 transition-colors break-words"
-                >
-                  rentals@bayoubounce.com
-                </a>
+                <ObfuscatedEmail className="font-semibold text-white visited:text-white hover:text-white/80 transition-colors break-words" />
               </li>
               <li>
                 <p className="text-xs uppercase tracking-wider text-white/60">

@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bayou Bounce — Bounce House & Water Slide Rentals in St. Martinville, LA",
+    default: "Bounce House Rentals St. Martinville LA | Bayou Bounce",
     template: "%s | Bayou Bounce",
   },
   description:
@@ -50,14 +50,14 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Bayou Bounce",
-    title: "Bayou Bounce — Bounce House & Water Slide Rentals in St. Martinville, LA",
+    title: "Bounce House Rentals St. Martinville LA | Bayou Bounce",
     description:
       "Bounce house, water slide, combo, and obstacle course rentals in St. Martinville, LA and the Acadiana region. Brand-new equipment, sanitized weekly.",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bayou Bounce — Bounce House & Water Slide Rentals in St. Martinville, LA",
+    title: "Bounce House Rentals St. Martinville LA | Bayou Bounce",
     description:
       "Bounce house, water slide, combo, and obstacle course rentals in St. Martinville, LA and the Acadiana region.",
   },
@@ -76,9 +76,8 @@ const localBusinessSchema = {
     "Bounce house, water slide, combo, obstacle course, and interactive game rentals in St. Martinville, LA and the Acadiana region.",
   url: SITE_URL,
   telephone: "+1-337-394-5613",
-  email: "rentals@bayoubounce.com",
-  image: `${SITE_URL}/logonew.jpeg`,
-  logo: `${SITE_URL}/logonew.jpeg`,
+  image: `${SITE_URL}/nobglog.png`,
+  logo: `${SITE_URL}/nobglog.png`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "St. Martinville",

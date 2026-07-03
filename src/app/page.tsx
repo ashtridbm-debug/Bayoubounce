@@ -17,6 +17,7 @@ import {
   WavesIcon,
   ZapIcon,
 } from "@/components/Icons";
+import { ObfuscatedEmail } from "@/components/ObfuscatedEmail";
 import { ServicesMarquee } from "@/components/ServicesMarquee";
 
 const featuredBounce = [
@@ -109,36 +110,14 @@ export default function Home() {
         />
         <DottedSurface />
         <div className={`relative ${sectionWrap} py-4 md:py-6 lg:py-8 w-full`}>
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3 lg:mb-4 text-sm font-semibold text-brand-ink">
-            <a
-              href="tel:3373945613"
-              className="inline-flex items-center gap-2 hover:text-brand-blue transition-colors"
-              aria-label="Call Bayou Bounce at 337-394-5613"
-            >
-              <span aria-hidden className="h-4 w-4 inline-flex">
-                <PhoneIcon />
-              </span>
-              Call us: 337-394-5613
-            </a>
-            <a
-              href="mailto:rentals@bayoubounce.com"
-              className="inline-flex items-center gap-2 hover:text-brand-blue transition-colors"
-              aria-label="Email Bayou Bounce at rentals@bayoubounce.com"
-            >
-              <span aria-hidden className="h-4 w-4 inline-flex">
-                <MailIcon />
-              </span>
-              rentals@bayoubounce.com
-            </a>
-          </div>
           <div className="flex justify-center mb-4 lg:mb-6">
             <Image
-              src="/logonew.jpeg"
+              src="/nobglog.png"
               alt="Bayou Bounce — For all your inflatable needs"
               width={800}
               height={520}
               priority
-              className="w-auto h-32 sm:h-40 lg:h-48 mix-blend-multiply"
+              className="w-auto h-32 sm:h-40 lg:h-48"
             />
           </div>
           <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
@@ -413,12 +392,7 @@ export default function Home() {
                   337-394-5613
                 </a>{" "}
                 and emails at{" "}
-                <a
-                  href="mailto:rentals@bayoubounce.com"
-                  className="text-brand-blue font-semibold hover:underline"
-                >
-                  rentals@bayoubounce.com
-                </a>
+                <ObfuscatedEmail className="text-brand-blue font-semibold hover:underline" />
                 .
               </p>
             </article>

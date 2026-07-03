@@ -1,68 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { serviceAreas } from "@/data/serviceAreas";
 
 export const metadata: Metadata = {
   title: "Service Area — Where We Deliver",
   description:
-    "Bayou Bounce delivers bounce houses, water slides, and party rentals throughout St. Martin Parish, Lafayette Parish, and the wider Acadiana region of south Louisiana.",
+    "Bayou Bounce delivers bounce houses, water slides, and party rentals throughout Lafayette Parish and nearby cities in the Acadiana region of south Louisiana.",
   alternates: { canonical: "/service-area" },
 };
 
-const stMartinParish = [
-  "St. Martinville",
-  "Breaux Bridge",
-  "Parks",
-  "Cade",
-  "Catahoula",
-];
-
-const lafayetteParish = [
-  "Lafayette",
-  "Broussard",
-  "Youngsville",
-  "Scott",
-  "Carencro",
-];
-
-const nearbyCities = [
-  "New Iberia",
-  "Abbeville",
-  "Crowley",
-  "Rayne",
-  "Opelousas",
-];
-
-function LocationList({
-  title,
-  items,
-}: {
-  title: string;
-  items: string[];
-}) {
-  return (
-    <div className="rounded-2xl bg-white p-6 lg:p-7 ring-1 ring-slate-200 shadow-sm">
-      <h2 className="text-xl lg:text-2xl font-bold text-brand-ink tracking-tight">
-        {title}
-      </h2>
-      <ul className="mt-4 space-y-2.5">
-        {items.map((city) => (
-          <li
-            key={city}
-            className="flex items-center gap-2 text-brand-muted"
-          >
-            <span
-              aria-hidden
-              className="h-1.5 w-1.5 rounded-full bg-brand-blue shrink-0"
-            />
-            <span className="text-base">{city}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export default function ServiceAreaPage() {
+  const lafayette = serviceAreas.filter(
+    (a) => a.parishGroup === "Lafayette Parish"
+  );
+  const nearby = serviceAreas.filter(
+    (a) => a.parishGroup === "Nearby Cities"
+  );
+
   return (
     <>
       {/* Hero */}
@@ -76,29 +30,71 @@ export default function ServiceAreaPage() {
           </h1>
           <p className="mt-5 text-base sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
             Based in St. Martinville, Louisiana, Bayou Bounce brings brand-new
-            inflatables to families and events throughout St. Martin Parish,
-            Lafayette Parish, and the wider Acadiana region.
+            inflatables to families and events throughout Lafayette Parish and
+            the wider Acadiana region.
           </p>
         </div>
       </section>
 
-      {/* Locations */}
+      {/* Two columns of cities */}
       <section className="bg-brand-surface py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
-            <LocationList
-              title="St. Martin Parish"
-              items={stMartinParish}
-            />
-            <LocationList
-              title="Lafayette Parish"
-              items={lafayetteParish}
-            />
-            <LocationList title="Nearby cities" items={nearbyCities} />
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            <div className="rounded-2xl bg-white p-6 lg:p-8 ring-1 ring-slate-200 shadow-sm">
+              <h2 className="text-2xl font-bold text-brand-ink tracking-tight">
+                Lafayette Parish
+              </h2>
+              <ul className="mt-5 grid gap-2">
+                {lafayette.map((a) => (
+                  <li key={a.slug}>
+                    <Link
+                      href={`/service-area/${a.slug}`}
+                      className="group flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 hover:bg-brand-blue-soft transition-colors"
+                    >
+                      <span className="text-base font-semibold text-brand-ink group-hover:text-brand-blue">
+                        {a.name}
+                      </span>
+                      <span
+                        aria-hidden
+                        className="text-brand-red font-bold group-hover:translate-x-0.5 transition-transform"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl bg-white p-6 lg:p-8 ring-1 ring-slate-200 shadow-sm">
+              <h2 className="text-2xl font-bold text-brand-ink tracking-tight">
+                Nearby cities
+              </h2>
+              <ul className="mt-5 grid gap-2">
+                {nearby.map((a) => (
+                  <li key={a.slug}>
+                    <Link
+                      href={`/service-area/${a.slug}`}
+                      className="group flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 hover:bg-brand-blue-soft transition-colors"
+                    >
+                      <span className="text-base font-semibold text-brand-ink group-hover:text-brand-blue">
+                        {a.name}
+                      </span>
+                      <span
+                        aria-hidden
+                        className="text-brand-red font-bold group-hover:translate-x-0.5 transition-transform"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <p className="mt-8 text-center text-sm sm:text-base text-brand-muted">
-            Not sure if we cover your area?{" "}
+            Don&apos;t see your area?{" "}
             <a
               href="tel:3373945613"
               className="font-semibold text-brand-blue hover:text-brand-blue-dark underline"

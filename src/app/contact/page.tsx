@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ObfuscatedEmail } from "@/components/ObfuscatedEmail";
 
 export const metadata: Metadata = {
   title: "Contact — Book Your Rental",
   description:
-    "Call 337-394-5613 or email rentals@bayoubounce.com to book a bounce house, water slide, or party rental in St. Martinville and Acadiana.",
+    "Call 337-394-5613 to book a bounce house, water slide, or party rental in St. Martinville and Acadiana.",
   alternates: { canonical: "/contact" },
 };
 
@@ -92,8 +93,8 @@ const methods: ContactMethod[] = [
   },
   {
     label: "Email",
-    value: "rentals@bayoubounce.com",
-    href: "mailto:rentals@bayoubounce.com",
+    value: "Send an email",
+    href: "#",
     description: "Send details for a custom quote or large event.",
     icon: MailIcon,
   },
@@ -131,33 +132,55 @@ export default function ContactPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
             {methods.map((m) => {
               const isExternal = m.href.startsWith("http");
+              const isEmail = m.label === "Email";
+              const cardClass =
+                "group rounded-2xl bg-white p-7 ring-1 ring-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
+
+              const cardBody = (
+                <>
+                  <div className="h-12 w-12 rounded-xl bg-brand-blue-soft text-brand-blue flex items-center justify-center mb-4">
+                    {m.icon}
+                  </div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-blue">
+                    {m.label}
+                  </p>
+                  <p className="mt-1 text-xl font-bold text-brand-ink group-hover:text-brand-blue transition-colors break-words">
+                    {m.value}
+                  </p>
+                  <p className="mt-3 text-sm text-brand-muted leading-relaxed flex-1">
+                    {m.description}
+                  </p>
+                  {m.label === "Facebook" && (
+                    <span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-brand-red group-hover:gap-2 transition-all">
+                      Follow us
+                      <span aria-hidden>→</span>
+                    </span>
+                  )}
+                </>
+              );
+
+              if (isEmail) {
+                return (
+                  <ObfuscatedEmail
+                    key={m.label}
+                    className={cardClass}
+                    ariaLabelPrefix="Email us at"
+                  >
+                    {cardBody}
+                  </ObfuscatedEmail>
+                );
+              }
+
               return (
-              <a
-                key={m.label}
-                href={m.href}
-                target={isExternal ? "_blank" : undefined}
-                rel={isExternal ? "noopener noreferrer" : undefined}
-                className="group rounded-2xl bg-white p-7 ring-1 ring-slate-200 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-              >
-                <div className="h-12 w-12 rounded-xl bg-brand-blue-soft text-brand-blue flex items-center justify-center mb-4">
-                  {m.icon}
-                </div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-blue">
-                  {m.label}
-                </p>
-                <p className="mt-1 text-xl font-bold text-brand-ink group-hover:text-brand-blue transition-colors break-words">
-                  {m.value}
-                </p>
-                <p className="mt-3 text-sm text-brand-muted leading-relaxed flex-1">
-                  {m.description}
-                </p>
-                {m.label === "Facebook" && (
-                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-brand-red group-hover:gap-2 transition-all">
-                    Follow us
-                    <span aria-hidden>→</span>
-                  </span>
-                )}
-              </a>
+                <a
+                  key={m.label}
+                  href={m.href}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  className={cardClass}
+                >
+                  {cardBody}
+                </a>
               );
             })}
           </div>
@@ -181,13 +204,13 @@ export default function ContactPage() {
                 25 years. If you&apos;re in the area, we likely cover you —
                 give us a call and we&apos;ll confirm.
               </p>
-              <div className="mt-6 inline-flex rounded-md bg-white px-3 py-2">
+              <div className="mt-6 inline-flex">
                 <Image
-                  src="/logonew.jpeg"
+                  src="/nobglog.png"
                   alt="Bayou Bounce logo"
                   width={400}
                   height={260}
-                  className="h-20 w-auto object-contain"
+                  className="h-20 w-auto object-contain [filter:brightness(0)_invert(1)]"
                 />
               </div>
             </div>
