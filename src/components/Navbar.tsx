@@ -2,22 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "Services" },
-  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
+  { href: "/service-area", label: "Service area" },
+  { href: "/faq", label: "FAQ" },
 ];
 
-export default function Navbar() {
+function NavbarInner() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const cameFromBookNow = searchParams.get("via") === "book";
   const [open, setOpen] = useState(false);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => {
+    if (href === "/contact" && pathname === "/contact" && cameFromBookNow) {
+      return false;
+    }
+    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-brand-blue border-b border-brand-blue-dark/40">
@@ -28,71 +35,75 @@ export default function Navbar() {
             className="flex items-center gap-2 font-display font-bold text-xl text-white"
             onClick={() => setOpen(false)}
           >
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white p-1">
+            <span className="inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-white px-2 py-1">
               <Image
-                src="/Bounce-logo-2024-RED.webp"
+                src="/logonew.jpeg"
                 alt="Bayou Bounce logo"
-                width={120}
-                height={120}
-                className="h-full w-full object-contain"
+                width={300}
+                height={195}
+                className="h-full w-auto object-contain"
                 priority
               />
             </span>
             <span className="truncate">Bayou Bounce</span>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`px-3 py-2 rounded-md text-base font-medium transition-colors ${
-                  isActive(link.href)
-                    ? "text-white bg-white/15"
-                    : "text-white/85 hover:text-white hover:bg-white/10"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div className="flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`px-3 py-2 rounded-md text-base font-medium transition-colors ${
+                    isActive(link.href)
+                      ? "text-white bg-white/15"
+                      : "text-white/85 hover:text-white hover:bg-white/10"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+
             <Link
-              href="/contact"
-              className="ml-3 inline-flex items-center rounded-full bg-brand-red px-5 py-2 text-base font-semibold text-white shadow-sm hover:bg-brand-red-dark transition-colors"
+              href="/contact?via=book"
+              prefetch
+              className="ml-2 inline-flex items-center rounded-full bg-brand-red hover:bg-brand-red-dark px-4 sm:px-5 py-2 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               Book Now
             </Link>
-          </nav>
 
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-white/10"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-          >
-            <svg
-              className="h-6 w-6"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              className="lg:hidden inline-flex items-center justify-center rounded-md p-2 text-white hover:bg-white/10"
+              aria-label="Toggle menu"
+              aria-expanded={open}
             >
-              {open ? (
-                <>
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </>
-              ) : (
-                <>
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <line x1="3" y1="12" x2="21" y2="12" />
-                  <line x1="3" y1="18" x2="21" y2="18" />
-                </>
-              )}
-            </svg>
-          </button>
+              <svg
+                className="h-6 w-6"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {open ? (
+                  <>
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </>
+                ) : (
+                  <>
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                  </>
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
 
         {open && (
@@ -111,16 +122,17 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center rounded-full bg-brand-red px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              Book Now
-            </Link>
           </nav>
         )}
       </div>
     </header>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense fallback={null}>
+      <NavbarInner />
+    </Suspense>
   );
 }

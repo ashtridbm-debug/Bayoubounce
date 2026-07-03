@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -180,12 +181,15 @@ export default function ContactPage() {
                 25 years. If you&apos;re in the area, we likely cover you —
                 give us a call and we&apos;ll confirm.
               </p>
-              <a
-                href="tel:3373945613"
-                className="mt-6 inline-flex items-center justify-center rounded-full bg-brand-red hover:bg-brand-red-dark px-6 py-3 text-base font-semibold text-white transition-colors"
-              >
-                Confirm availability
-              </a>
+              <div className="mt-6 inline-flex rounded-md bg-white px-3 py-2">
+                <Image
+                  src="/logonew.jpeg"
+                  alt="Bayou Bounce logo"
+                  width={400}
+                  height={260}
+                  className="h-20 w-auto object-contain"
+                />
+              </div>
             </div>
 
             <div className="rounded-3xl bg-brand-surface p-8 sm:p-10 ring-1 ring-slate-200">

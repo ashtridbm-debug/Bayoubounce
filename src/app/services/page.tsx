@@ -241,35 +241,23 @@ function CategoryHeader({
   eyebrow,
   title,
   description,
-  count,
 }: {
   id: string;
   eyebrow: string;
   title: string;
   description: string;
-  count: number;
 }) {
   return (
-    <header className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4" id={id}>
-      <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">
-          {eyebrow}
-        </p>
-        <h2 className="mt-2 text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-brand-ink tracking-tight">
-          {title}
-        </h2>
-        <p className="mt-3 text-base sm:text-lg text-brand-muted leading-relaxed">
-          {description}
-        </p>
-      </div>
-      {count > 0 && (
-        <span className="inline-flex items-center gap-1.5 self-start sm:self-end rounded-full bg-brand-blue-soft text-brand-blue px-3 py-1 text-sm font-semibold">
-          <span aria-hidden className="h-4 w-4 inline-flex">
-            <CameraIcon />
-          </span>
-          {count} options
-        </span>
-      )}
+    <header className="max-w-2xl" id={id}>
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">
+        {eyebrow}
+      </p>
+      <h2 className="mt-2 text-[clamp(1.75rem,4vw,2.5rem)] font-bold text-brand-ink tracking-tight">
+        {title}
+      </h2>
+      <p className="mt-3 text-base sm:text-lg text-brand-muted leading-relaxed">
+        {description}
+      </p>
     </header>
   );
 }
@@ -320,7 +308,6 @@ export default function ServicesPage() {
             eyebrow="Category 01"
             title={categories[0].title}
             description={categories[0].description}
-            count={categories[0].count}
           />
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
@@ -374,7 +361,6 @@ export default function ServicesPage() {
             eyebrow="Category 02"
             title={categories[1].title}
             description={categories[1].description}
-            count={categories[1].count}
           />
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
@@ -430,7 +416,6 @@ export default function ServicesPage() {
             eyebrow="Category 03"
             title={categories[2].title}
             description={categories[2].description}
-            count={categories[2].count}
           />
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
@@ -484,7 +469,6 @@ export default function ServicesPage() {
             eyebrow="Category 04"
             title={categories[3].title}
             description={categories[3].description}
-            count={categories[3].count}
           />
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">

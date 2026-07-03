@@ -29,13 +29,13 @@ export function Footer() {
               href="/"
               className="flex items-center gap-2 font-display font-bold text-xl text-white"
             >
-              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white p-1">
+              <span className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-white px-1.5 py-1">
                 <Image
-                  src="/Bounce-logo-2024-RED.webp"
+                  src="/logonew.jpeg"
                   alt="Bayou Bounce logo"
-                  width={80}
-                  height={80}
-                  className="h-full w-full object-contain"
+                  width={300}
+                  height={195}
+                  className="h-full w-auto object-contain"
                 />
               </span>
               <span>Bayou Bounce</span>

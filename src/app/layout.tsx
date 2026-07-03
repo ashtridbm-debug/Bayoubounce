@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fredoka, Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import { MobileBookBar } from "@/components/MobileBookBar";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -76,8 +77,8 @@ const localBusinessSchema = {
   url: SITE_URL,
   telephone: "+1-337-394-5613",
   email: "rentals@bayoubounce.com",
-  image: `${SITE_URL}/Bounce-logo-2024-RED.webp`,
-  logo: `${SITE_URL}/Bounce-logo-2024-RED.webp`,
+  image: `${SITE_URL}/logonew.jpeg`,
+  logo: `${SITE_URL}/logonew.jpeg`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "St. Martinville",
@@ -111,10 +112,11 @@ export default function RootLayout({
       lang="en"
       className={`${fredoka.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-brand-surface text-brand-ink">
+      <body className="min-h-full flex flex-col bg-brand-surface text-brand-ink pb-[68px] lg:pb-0">
         <Navbar />
         <main className="flex-1">{children}</main>
         <ScrollToTop />
+        <MobileBookBar />
         <Analytics />
         <script
           type="application/ld+json"

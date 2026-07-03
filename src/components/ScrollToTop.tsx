@@ -21,7 +21,7 @@ export function ScrollToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Scroll to top of page"
-      className={`fixed bottom-6 right-6 z-50 h-12 w-12 rounded-full bg-brand-blue text-white shadow-lg hover:bg-brand-blue-dark hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue transition-all duration-300 flex items-center justify-center ${
+      className={`fixed bottom-[84px] lg:bottom-6 right-4 lg:right-6 z-50 h-12 w-12 rounded-full bg-brand-blue text-white shadow-lg hover:bg-brand-blue-dark hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue transition-all duration-300 flex items-center justify-center ${
         visible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 translate-y-4 pointer-events-none"

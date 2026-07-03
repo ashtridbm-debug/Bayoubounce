@@ -7,6 +7,7 @@ import {
   DropletsIcon,
   FlagIcon,
   HouseIcon,
+  MailIcon,
   PhoneIcon,
   PlugIcon,
   SparklesIcon,
@@ -76,7 +77,7 @@ const trustPoints = [
   },
   {
     title: "Water hose included",
-    body: "We drop a hose right at the side of your slide. You just need a faucet within reach.",
+    body: "We drop a hose right at the side of your slide. You just need a faucet and an additional hose within reach.",
     Icon: DropletsIcon,
   },
   {
@@ -101,32 +102,62 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-center">
+      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-start lg:items-center">
         <div
           aria-hidden
           className="absolute inset-0 bg-gradient-to-br from-brand-surface via-brand-surface to-brand-blue-soft"
         />
         <DottedSurface />
-        <div className={`relative ${sectionWrap} py-12 md:py-16 w-full`}>
-          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div>
+        <div className={`relative ${sectionWrap} py-4 md:py-6 lg:py-8 w-full`}>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 mb-3 lg:mb-4 text-sm font-semibold text-brand-ink">
+            <a
+              href="tel:3373945613"
+              className="inline-flex items-center gap-2 hover:text-brand-blue transition-colors"
+              aria-label="Call Bayou Bounce at 337-394-5613"
+            >
+              <span aria-hidden className="h-4 w-4 inline-flex">
+                <PhoneIcon />
+              </span>
+              Call us: 337-394-5613
+            </a>
+            <a
+              href="mailto:rentals@bayoubounce.com"
+              className="inline-flex items-center gap-2 hover:text-brand-blue transition-colors"
+              aria-label="Email Bayou Bounce at rentals@bayoubounce.com"
+            >
+              <span aria-hidden className="h-4 w-4 inline-flex">
+                <MailIcon />
+              </span>
+              rentals@bayoubounce.com
+            </a>
+          </div>
+          <div className="flex justify-center mb-4 lg:mb-6">
+            <Image
+              src="/logonew.jpeg"
+              alt="Bayou Bounce — For all your inflatable needs"
+              width={800}
+              height={520}
+              priority
+              className="w-auto h-32 sm:h-40 lg:h-48 mix-blend-multiply"
+            />
+          </div>
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
+            <div className="text-center lg:text-left">
               <p className={eyebrow}>Serving Acadiana since 1997</p>
               <h1 className="mt-4 text-[clamp(2.75rem,7.5vw,5rem)] font-bold text-brand-ink leading-[1.02] tracking-tight">
                 Bounce House &amp; Water Slide Rentals in{" "}
                 <span className="text-brand-blue">St. Martinville, LA</span>
               </h1>
-              <p className="mt-6 text-xl sm:text-2xl font-semibold text-brand-ink">
+              <p className="mt-4 text-lg sm:text-xl font-semibold text-brand-ink">
                 Bigger smiles. Bigger bounces.
               </p>
-              <p className="mt-4 text-base sm:text-lg text-brand-muted max-w-xl leading-relaxed">
-                Bayou Bounce is a family-owned party rental company based in
-                St. Martinville, Louisiana, serving the entire Acadiana
-                region. We rent brand-new bounce houses, wet/dry slides,
-                combos, obstacle courses, and interactive games — all
-                sanitized weekly and delivered on time for your next
-                birthday, school event, church gathering, or block party.
+              <p className="mt-3 text-sm sm:text-base text-brand-muted max-w-xl leading-relaxed mx-auto lg:mx-0">
+                Family-owned party rental company in St. Martinville,
+                Louisiana, serving all of Acadiana. Brand-new bounce houses,
+                wet/dry slides, combos, obstacle courses, and interactive
+                games — sanitized weekly and delivered on time.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
                 <Link href="/contact" className={btnPrimary}>
                   Book Your Event
                 </Link>
@@ -134,16 +165,6 @@ export default function Home() {
                   Browse Rentals
                 </Link>
               </div>
-              <a
-                href="tel:3373945613"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-ink hover:text-brand-blue transition-colors"
-                aria-label="Call Bayou Bounce at 337-394-5613"
-              >
-                <span aria-hidden className="h-4 w-4 inline-flex">
-                  <PhoneIcon />
-                </span>
-                Call us: 337-394-5613
-              </a>
             </div>
 
             <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
@@ -168,6 +189,36 @@ export default function Home() {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Cancellation policy banner */}
+      <section className="bg-brand-red text-white py-8 md:py-10">
+        <div className={`${sectionWrap} grid sm:grid-cols-[auto_1fr] gap-5 items-center`}>
+          <div className="shrink-0 mx-auto sm:mx-0">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/80">
+              Please note
+            </p>
+            <h2 className="mt-1 text-xl sm:text-2xl font-bold tracking-tight">
+              Cancellation policy
+            </h2>
+          </div>
+          <div className="text-sm sm:text-base text-white/90 leading-relaxed text-center sm:text-left">
+            <p>
+              Bayou Bounce rentals run rain or shine — light rain is fine,
+              but we pause for thunder and lightning. If severe weather is
+              forecast for your event, give us a call and we&apos;ll work
+              with you to reschedule. To change or cancel a booking, contact
+              us at{" "}
+              <a
+                href="tel:3373945613"
+                className="font-bold underline hover:text-white/80"
+              >
+                337-394-5613
+              </a>{" "}
+              as early as possible.
+            </p>
           </div>
         </div>
       </section>
@@ -211,13 +262,44 @@ export default function Home() {
                 <p className="mt-3 text-sm lg:text-base text-brand-muted leading-relaxed flex-1">
                   {service.description}
                 </p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm lg:text-base font-bold text-brand-blue group-hover:gap-3 transition-all">
+                <span className="mt-6 inline-flex items-center gap-2 text-sm lg:text-base font-bold text-brand-red group-hover:gap-3 transition-all">
                   See options
                   <span aria-hidden>→</span>
                 </span>
               </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Inline CTA #1 */}
+      <section className="bg-brand-blue py-10 md:py-12">
+        <div className={`${sectionWrap} flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 text-center sm:text-left`}>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
+              Ready to book?
+            </p>
+            <h3 className="mt-1 text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Lock in your date today
+            </h3>
+            <p className="mt-1 text-sm text-white/80">
+              Most weekends fill up fast — earlier is better.
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center sm:justify-end gap-3 shrink-0">
+            <Link
+              href="/contact?via=book"
+              className="inline-flex items-center justify-center rounded-full bg-brand-red hover:bg-brand-red-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+            >
+              Book Now
+            </Link>
+            <a
+              href="tel:3373945613"
+              className="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+            >
+              Call 337-394-5613
+            </a>
           </div>
         </div>
       </section>
@@ -259,6 +341,37 @@ export default function Home() {
               </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Inline CTA #2 */}
+      <section className="bg-brand-blue py-10 md:py-12">
+        <div className={`${sectionWrap} flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 text-center sm:text-left`}>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60">
+              Have a question?
+            </p>
+            <h3 className="mt-1 text-xl sm:text-2xl font-bold text-white tracking-tight">
+              Talk to a real person
+            </h3>
+            <p className="mt-1 text-sm text-white/80">
+              Not sure which unit fits your space? We&apos;ll walk you through it.
+            </p>
+          </div>
+          <div className="flex flex-wrap justify-center sm:justify-end gap-3 shrink-0">
+            <a
+              href="tel:3373945613"
+              className="inline-flex items-center justify-center rounded-full bg-brand-red hover:bg-brand-red-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+            >
+              Call 337-394-5613
+            </a>
+            <Link
+              href="/contact?via=book"
+              className="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+            >
+              Send a message
+            </Link>
           </div>
         </div>
       </section>
