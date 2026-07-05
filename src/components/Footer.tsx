@@ -32,7 +32,7 @@ export function Footer() {
             >
               <span className="inline-flex h-10 shrink-0 items-center justify-center">
                 <Image
-                  src="/nobglog.png"
+                  src="/finallogo.png"
                   alt="Bayou Bounce logo"
                   width={300}
                   height={195}

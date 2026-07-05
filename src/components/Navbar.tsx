@@ -32,12 +32,12 @@ function NavbarInner() {
         <div className="flex h-16 items-center justify-between">
           <Link
             href="/"
-            className="flex items-center gap-2 font-display font-bold text-xl text-white"
+            className="flex items-center gap-2 font-display font-bold text-lg sm:text-xl text-white min-w-0"
             onClick={() => setOpen(false)}
           >
-            <span className="inline-flex h-12 shrink-0 items-center justify-center">
+            <span className="inline-flex h-10 sm:h-12 shrink-0 items-center justify-center">
               <Image
-                src="/nobglog.png"
+                src="/finallogo.png"
                 alt="Bayou Bounce logo"
                 width={300}
                 height={195}
@@ -45,10 +45,10 @@ function NavbarInner() {
                 priority
               />
             </span>
-            <span className="truncate">Bayou Bounce</span>
+            <span className="hidden sm:inline truncate">Bayou Bounce</span>
           </Link>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             <nav className="hidden lg:flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
@@ -68,7 +68,7 @@ function NavbarInner() {
             <Link
               href="/contact?via=book"
               prefetch
-              className="ml-2 inline-flex items-center rounded-full bg-brand-red hover:bg-brand-red-dark px-4 sm:px-5 py-2 text-sm sm:text-base font-semibold text-white shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="ml-1 sm:ml-2 inline-flex items-center rounded-full bg-brand-red hover:bg-brand-red-dark px-3 sm:px-5 py-1.5 sm:py-2 text-xs sm:text-base font-semibold text-white shadow-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap"
             >
               Book Now
             </Link>

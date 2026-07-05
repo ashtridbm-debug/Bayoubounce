@@ -112,7 +112,7 @@ export default function Home() {
         <div className={`relative ${sectionWrap} py-4 md:py-6 lg:py-8 w-full`}>
           <div className="flex justify-center mb-4 lg:mb-6">
             <Image
-              src="/nobglog.png"
+              src="/finallogo.png"
               alt="Bayou Bounce — For all your inflatable needs"
               width={800}
               height={520}

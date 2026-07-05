@@ -206,7 +206,7 @@ export default function ContactPage() {
               </p>
               <div className="mt-6 inline-flex">
                 <Image
-                  src="/nobglog.png"
+                  src="/finallogo.png"
                   alt="Bayou Bounce logo"
                   width={400}
                   height={260}

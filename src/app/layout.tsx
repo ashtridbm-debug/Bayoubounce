@@ -76,8 +76,8 @@ const localBusinessSchema = {
     "Bounce house, water slide, combo, obstacle course, and interactive game rentals in St. Martinville, LA and the Acadiana region.",
   url: SITE_URL,
   telephone: "+1-337-394-5613",
-  image: `${SITE_URL}/nobglog.png`,
-  logo: `${SITE_URL}/nobglog.png`,
+  image: `${SITE_URL}/finallogo.png`,
+  logo: `${SITE_URL}/finallogo.png`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "St. Martinville",
