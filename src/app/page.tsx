@@ -1,57 +1,45 @@
 import Image from "next/image";
 import Link from "next/link";
-import DottedSurface from "@/components/DottedSurfaceClient";
 import { Footer } from "@/components/Footer";
 import {
   CloudRainIcon,
   DropletsIcon,
-  FlagIcon,
-  HouseIcon,
   MailIcon,
   PhoneIcon,
   PlugIcon,
   SparklesIcon,
   StarIcon,
-  TargetIcon,
   UsersIcon,
-  WavesIcon,
   ZapIcon,
 } from "@/components/Icons";
 import { ObfuscatedEmail } from "@/components/ObfuscatedEmail";
 import { ServicesMarquee } from "@/components/ServicesMarquee";
 
-const featuredBounce = [
-  "IMG_8069-434068603-e1728922578484.webp",
-  "IMG_8070-2031670686-e1728922556514.webp",
-  "IMG_8071-236971272-e1728922662825.webp",
-  "IMG_8073-3759244324-e1728922526601.jpg",
-];
-
 const services = [
   {
     title: "Bounce Houses",
     description: "Classic inflatables built for endless jumping fun.",
-    Icon: HouseIcon,
+    image: "/Featured bounce/IMG_8069-434068603-e1728922578484.webp",
   },
   {
     title: "Wet/Dry Slides",
     description: "Tall slides that work rain or shine, water or no water.",
-    Icon: WavesIcon,
+    image: "/WetDry slides/IMG_8068-1859677421-e1728922600835.webp",
   },
   {
     title: "Combos",
     description: "Bounce, slide, and climb — all in one unit.",
-    Icon: SparklesIcon,
+    image: "/Combos/IMG_2804.webp",
   },
   {
     title: "Obstacle Course",
     description: "Race your friends through tunnels, walls, and slides.",
-    Icon: FlagIcon,
+    image: "/Obstacle course/IMG_8074-2121601415-e1728922513511.webp",
   },
   {
     title: "Interactive Games",
     description: "Sports, joust, and party games for every age.",
-    Icon: TargetIcon,
+    image: "/Interactive games/g.webp",
   },
 ];
 
@@ -103,40 +91,67 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden min-h-[calc(100vh-4rem)] flex items-start lg:items-center">
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-br from-brand-surface via-brand-surface to-brand-blue-soft"
-        />
-        <DottedSurface />
-        <div className={`relative ${sectionWrap} py-4 md:py-6 lg:py-8 w-full`}>
-          <div className="flex justify-center mb-4 lg:mb-6">
-            <Image
-              src="/finallogo.png"
-              alt="Bayou Bounce — For all your inflatable needs"
-              width={800}
-              height={520}
-              priority
-              className="w-auto h-32 sm:h-40 lg:h-48"
-            />
+      <section className="relative overflow-hidden bg-brand-surface">
+        <div className="absolute inset-0 overflow-hidden" aria-hidden>
+          <div className="aurora-bg" />
+        </div>
+        <div className={`relative ${sectionWrap} py-2 md:py-3 w-full`}>
+          <div className="grid grid-cols-1 sm:grid-cols-3 items-stretch mb-1 lg:mb-2 gap-3">
+            <div className="hidden sm:flex items-center justify-end">
+              <a
+                href="tel:3373945613"
+                className="inline-flex items-center gap-2 text-sm lg:text-base font-semibold leading-none text-brand-ink hover:text-brand-blue transition-colors"
+                aria-label="Call Bayou Bounce at 337-394-5613"
+              >
+                <span aria-hidden className="h-5 w-5 flex items-center justify-center shrink-0">
+                  <PhoneIcon />
+                </span>
+                <span className="leading-none">337-394-5613</span>
+              </a>
+            </div>
+
+            <div className="flex items-center justify-center">
+              <Image
+                src="/finallogo.png"
+                alt="Bayou Bounce — For all your inflatable needs"
+                width={800}
+                height={520}
+                priority
+                className="w-auto h-20 sm:h-24 lg:h-28"
+              />
+            </div>
+
+            <div className="hidden sm:flex items-center justify-start">
+              <ObfuscatedEmail
+                className="inline-flex items-center gap-2 text-sm lg:text-base font-semibold leading-none text-brand-ink hover:text-brand-blue transition-colors"
+                ariaLabelPrefix="Email Bayou Bounce at"
+                showAddress
+                placeholder="rentals[at]bayoubounce.com"
+                icon={
+                  <span aria-hidden className="h-5 w-5 flex items-center justify-center shrink-0">
+                    <MailIcon />
+                  </span>
+                }
+              />
+            </div>
           </div>
-          <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-center">
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-12 items-start">
             <div className="text-center lg:text-left">
               <p className={eyebrow}>Serving Acadiana since 1997</p>
-              <h1 className="mt-4 text-[clamp(2.75rem,7.5vw,5rem)] font-bold text-brand-ink leading-[1.02] tracking-tight">
+              <h1 className="mt-2 text-[clamp(2.25rem,5.5vw,4rem)] font-bold text-brand-ink leading-[1.05] tracking-tight">
                 Bounce House &amp; Water Slide Rentals in{" "}
                 <span className="text-brand-blue">St. Martinville, LA</span>
               </h1>
-              <p className="mt-4 text-lg sm:text-xl font-semibold text-brand-ink">
+              <p className="mt-4 text-xl sm:text-2xl font-semibold text-brand-ink">
                 Bigger smiles. Bigger bounces.
               </p>
-              <p className="mt-3 text-sm sm:text-base text-brand-muted max-w-xl leading-relaxed mx-auto lg:mx-0">
+              <p className="mt-3 text-base sm:text-lg text-brand-muted max-w-xl leading-relaxed mx-auto lg:mx-0">
                 Family-owned party rental company in St. Martinville,
                 Louisiana, serving all of Acadiana. Brand-new bounce houses,
                 wet/dry slides, combos, obstacle courses, and interactive
                 games — sanitized weekly and delivered on time.
               </p>
-              <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
+              <div className="mt-5 flex flex-wrap justify-center lg:justify-start gap-3">
                 <Link href="/contact" className={btnPrimary}>
                   Book Your Event
                 </Link>
@@ -146,7 +161,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+            <div className="relative mx-auto w-full max-w-xs sm:max-w-sm lg:max-w-md">
               <Image
                 src="/hero2.png"
                 alt="Bayou Bounce party rental"
@@ -172,7 +187,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Cancellation policy banner */}
+      {/* Cancellation policy */}
       <section className="bg-brand-red text-white py-8 md:py-10">
         <div className={`${sectionWrap} grid sm:grid-cols-[auto_1fr] gap-5 items-center`}>
           <div className="shrink-0 mx-auto sm:mx-0">
@@ -206,8 +221,8 @@ export default function Home() {
       <ServicesMarquee />
 
       {/* Services preview */}
-      <section className="bg-brand-blue min-h-[calc(100vh-4rem)] flex items-center py-12 md:py-16">
-        <div className={`${sectionWrap} w-full`}>
+      <section className="tech-grid min-h-[calc(100vh-4rem)] flex items-center py-12 md:py-16">
+        <div className={`relative ${sectionWrap} w-full`}>
           <div className="text-center max-w-2xl mx-auto">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
               What we rent
@@ -222,63 +237,35 @@ export default function Home() {
           </div>
 
           <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 lg:gap-6">
-            {services.map((service) => {
-              const Icon = service.Icon;
-              return (
+            {services.map((service) => (
               <Link
                 key={service.title}
                 href="/services"
-                className="group relative rounded-3xl bg-white p-7 lg:p-8 shadow-md hover:shadow-[0_30px_70px_-5px_rgba(255,72,72,0.8)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300 flex flex-col"
+                className="group relative rounded-3xl bg-white p-2.5 shadow-md ring-1 ring-white hover:shadow-[0_30px_70px_-5px_rgba(255,72,72,0.8)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300 flex flex-col"
               >
-                <div
-                  className="h-16 w-16 lg:h-20 lg:w-20 rounded-2xl bg-brand-blue-soft text-brand-blue flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300 p-4"
-                >
-                  <Icon />
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-blue-soft ring-2 ring-white">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-                <h3 className="text-xl lg:text-2xl font-bold text-brand-ink group-hover:text-brand-blue transition-colors leading-tight">
-                  {service.title}
-                </h3>
-                <p className="mt-3 text-sm lg:text-base text-brand-muted leading-relaxed flex-1">
-                  {service.description}
-                </p>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm lg:text-base font-bold text-brand-red group-hover:gap-3 transition-all">
-                  See options
-                  <span aria-hidden>→</span>
-                </span>
+                <div className="p-5 lg:p-6 flex flex-col flex-1 text-center">
+                  <h3 className="text-xl lg:text-2xl font-bold text-brand-ink group-hover:text-brand-blue transition-colors leading-tight">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 text-sm lg:text-base text-brand-muted leading-relaxed flex-1">
+                    {service.description}
+                  </p>
+                  <span className="mt-4 inline-flex items-center justify-center gap-2 text-sm lg:text-base font-bold text-brand-red group-hover:gap-3 transition-all">
+                    See options
+                    <span aria-hidden>→</span>
+                  </span>
+                </div>
               </Link>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Inline CTA #1 */}
-      <section className="bg-brand-blue py-10 md:py-12">
-        <div className={`${sectionWrap} flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 text-center sm:text-left`}>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
-              Ready to book?
-            </p>
-            <h3 className="mt-1 text-xl sm:text-2xl font-bold text-white tracking-tight">
-              Lock in your date today
-            </h3>
-            <p className="mt-1 text-sm text-white/80">
-              Most weekends fill up fast — earlier is better.
-            </p>
-          </div>
-          <div className="flex flex-wrap justify-center sm:justify-end gap-3 shrink-0">
-            <Link
-              href="/contact?via=book"
-              className="inline-flex items-center justify-center rounded-full bg-brand-red hover:bg-brand-red-dark px-5 py-2.5 text-sm font-semibold text-white transition-colors"
-            >
-              Book Now
-            </Link>
-            <a
-              href="tel:3373945613"
-              className="inline-flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors"
-            >
-              Call 337-394-5613
-            </a>
+            ))}
           </div>
         </div>
       </section>
@@ -356,8 +343,8 @@ export default function Home() {
       </section>
 
       {/* Service area & how it works (SEO content) */}
-      <section className="bg-white py-16 md:py-24">
-        <div className={sectionWrap}>
+      <section className="tech-grid-light py-16 md:py-24">
+        <div className={`relative ${sectionWrap}`}>
           <div className="max-w-3xl mx-auto text-center">
             <p className={eyebrow}>Service area</p>
             <h2 className="mt-3 text-[clamp(1.75rem,4vw,2.75rem)] font-bold text-brand-ink tracking-tight">
@@ -423,50 +410,6 @@ export default function Home() {
                 receive clean equipment in great condition.
               </p>
             </article>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Bounce */}
-      <section className="py-16 md:py-24 bg-brand-blue">
-        <div className={sectionWrap}>
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">
-                Featured
-              </p>
-              <h2 className="mt-3 text-[clamp(1.75rem,4.5vw,3rem)] font-bold text-white tracking-tight">
-                Featured Bounce
-              </h2>
-              <p className="mt-3 text-base sm:text-lg text-white/85">
-                A few of our most-requested units across Acadiana.
-              </p>
-            </div>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-1 text-white font-semibold hover:text-white/80 transition-colors"
-            >
-              See all rentals
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4">
-            {featuredBounce.map((file, i) => (
-              <Link
-                key={file}
-                href="/services"
-                className="group relative aspect-square overflow-hidden rounded-2xl bg-brand-blue-dark shadow-lg hover:shadow-2xl hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300"
-              >
-                <Image
-                  src={`/Featured bounce/${file}`}
-                  alt={`Featured Bayou Bounce rental ${i + 1}`}
-                  fill
-                  sizes="(min-width: 768px) 25vw, 50vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </Link>
-            ))}
           </div>
         </div>
       </section>

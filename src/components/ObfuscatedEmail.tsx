@@ -6,6 +6,12 @@ type Props = {
   className?: string;
   ariaLabelPrefix?: string;
   children?: React.ReactNode;
+  // When true, displays the decoded address as the link text (after hydration).
+  showAddress?: boolean;
+  // Optional icon rendered before the text.
+  icon?: React.ReactNode;
+  // Placeholder shown before hydration when showAddress is used.
+  placeholder?: React.ReactNode;
 };
 
 // Base64 to defeat basic HTML scanners. Rendered as a real mailto link only
@@ -22,6 +28,9 @@ export function ObfuscatedEmail({
   className,
   ariaLabelPrefix,
   children,
+  showAddress,
+  icon,
+  placeholder,
 }: Props) {
   const [ready, setReady] = useState(false);
 
@@ -32,7 +41,8 @@ export function ObfuscatedEmail({
   if (!ready) {
     return (
       <span className={className} aria-hidden>
-        {children ?? "email us"}
+        {icon}
+        {children ?? placeholder ?? "email us"}
       </span>
     );
   }
@@ -51,7 +61,8 @@ export function ObfuscatedEmail({
           : `Email ${address}`
       }
     >
-      {children ?? address}
+      {icon}
+      {showAddress ? address : children ?? address}
     </a>
   );
 }
