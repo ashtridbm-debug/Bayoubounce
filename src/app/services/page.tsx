@@ -248,7 +248,7 @@ function CategoryHeader({
   description: string;
 }) {
   return (
-    <header className="max-w-2xl" id={id}>
+    <header className="max-w-2xl scroll-mt-24" id={id}>
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">
         {eyebrow}
       </p>

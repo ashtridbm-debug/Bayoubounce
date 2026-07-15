@@ -20,26 +20,31 @@ const services = [
     title: "Bounce Houses",
     description: "Classic inflatables built for endless jumping fun.",
     image: "/Featured bounce/IMG_8069-434068603-e1728922578484.webp",
+    href: "/services#combos",
   },
   {
     title: "Wet/Dry Slides",
     description: "Tall slides that work rain or shine, water or no water.",
     image: "/WetDry slides/IMG_8068-1859677421-e1728922600835.webp",
+    href: "/services#wet-dry-slides",
   },
   {
     title: "Combos",
     description: "Bounce, slide, and climb — all in one unit.",
     image: "/Combos/IMG_2804.webp",
+    href: "/services#combos",
   },
   {
     title: "Obstacle Course",
     description: "Race your friends through tunnels, walls, and slides.",
     image: "/Obstacle course/IMG_8074-2121601415-e1728922513511.webp",
+    href: "/services#obstacle-course",
   },
   {
     title: "Interactive Games",
     description: "Sports, joust, and party games for every age.",
     image: "/Interactive games/g.webp",
+    href: "/services#interactive-games",
   },
 ];
 
@@ -240,7 +245,7 @@ export default function Home() {
             {services.map((service) => (
               <Link
                 key={service.title}
-                href="/services"
+                href={service.href}
                 className="group relative rounded-3xl bg-white p-2.5 shadow-md ring-1 ring-white hover:shadow-[0_30px_70px_-5px_rgba(255,72,72,0.8)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-all duration-300 flex flex-col"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand-blue-soft ring-2 ring-white">
